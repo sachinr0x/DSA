@@ -5,27 +5,24 @@ class Solution(object):
         :rtype: int
         """
 
-        i = 0
-        hmap = {}
+        dp = [-1]*(n+1)
+        ans = 0
 
-        def fun(i, n):
+        def fun(n):
 
-            if i == n:
+            if n == 0:
                 return 1
-            if i > n:
+            if n <0:
                 return 0
             
-            if i in hmap:
-                return hmap[i]
+            if dp[n] != -1:
+                return dp[n]
 
-            ans1 = fun(i+1, n)
-            ans2 = fun(i+2, n)
+            ans = fun(n-1) + fun(n-2)
+            dp[n] = ans
+            return dp[n]
 
-            hmap[i] = (ans1+ans2)
-
-            return (ans1+ans2)
-
-        ans = fun(i, n)
+        ans = fun(n)
         return ans
 
 
