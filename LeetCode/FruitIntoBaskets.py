@@ -4,7 +4,7 @@ class Solution(object):
         :type fruits: List[int]
         :rtype: int
         """
-        resCount =  1
+        resCount =  1 
         high = low = 0
         hmap = {}
 
